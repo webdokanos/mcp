@@ -2,7 +2,14 @@
   "mcpServers": {
     "webdokan": {
       "type": "http",
-      "url": "https://webdokan.com/mcp"
+      "url": "https://webdokan.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }
