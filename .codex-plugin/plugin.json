@@ -1,17 +1,29 @@
 {
   "name": "webdokan",
-  "displayName": "WebDokan",
   "version": "2.4.15",
   "description": "Discover products, compare prices, check local store availability, and find nearby retailers across WebDokan's universal retail network.",
-  "longDescription": "WebDokan connects customers with a digitally enabled network of local retailers. Search products across multiple retail departments, compare specifications and prices, check participating stores' availability, and discover nearby shopping options directly through ChatGPT. Powered by WebDokan's Universal Smart Retail OS.",
   "author": {
     "name": "WebDokan",
-    "url": "https://webdokan.com",
-    "email": "support@webdokan.com"
+    "email": "support@webdokan.com",
+    "url": "https://webdokan.com"
   },
   "homepage": "https://webdokan.com",
-  "privacyPolicyUrl": "https://webdokan.com/privacy",
-  "supportUrl": "https://webdokan.com/contact",
-  "logo": "./assets/logo.png",
-  "mcpServers": "./.mcp.json"
+  "repository": "https://github.com/webdokanos/mcp",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "WebDokan",
+    "shortDescription": "Discover products, compare prices, check local store availability, and find nearby retailers across WebDokan's universal retail network.",
+    "longDescription": "WebDokan connects customers with a digitally enabled network of local retailers. Search products across multiple retail departments, compare specifications and prices, check participating stores' availability, and discover nearby shopping options directly through ChatGPT. Powered by WebDokan's Universal Smart Retail OS.",
+    "developerName": "WebDokan",
+    "category": "Shopping",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "websiteURL": "https://webdokan.com",
+    "privacyPolicyURL": "https://webdokan.com/privacy",
+    "logo": "./assets/logo.png"
+  }
 }
