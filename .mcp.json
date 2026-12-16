@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "webdokan": {
+      "type": "http",
+      "transport": "streamable-http",
+      "url": "https://webdokan.com/mcp",
+      "auth": {
+        "type": "none"
+      }
+    }
+  }
+}
