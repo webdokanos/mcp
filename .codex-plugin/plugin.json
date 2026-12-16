@@ -1,6 +1,6 @@
 {
   "name": "webdokan",
-  "version": "2.4.15",
+  "version": "2.4.16",
   "description": "Discover products, compare prices, check local store availability, and find nearby retailers across WebDokan's universal retail network.",
   "author": {
     "name": "WebDokan",
@@ -29,56 +29,66 @@
     "supportURL": "https://webdokan.com/contact",
     "logo": "./assets/logo.png"
   },
-  "reviewInformation": {
-    "positiveTestCases": [
-      {
-        "name": "Universal product search across departments",
-        "prompt": "Find a 100W USB-C charger under 5000 BDT on WebDokan.",
-        "expectedBehavior": "Calls search_products with query and price_max=5000 and presents matching products with BDT prices and links."
-      },
-      {
-        "name": "Product details lookup",
-        "prompt": "Show me the full specifications and price for product WDP17136.",
-        "expectedBehavior": "Calls get_product_details and returns verified catalog specifications, BDT price, and store count without inventing fields."
-      },
-      {
-        "name": "Side-by-side product comparison",
-        "prompt": "Compare products WDP17136 and WDP80913.",
-        "expectedBehavior": "Calls compare_products and displays price differences and aligned specifications, marking missing specs as unavailable."
-      },
-      {
-        "name": "Local store discovery and stock check",
-        "prompt": "Which stores in Dhaka have product WDP17136 in stock?",
-        "expectedBehavior": "Calls check_product_availability or find_stores with location='Dhaka' and reports store names, stock status, and freshness."
-      },
-      {
-        "name": "Browse retail departments and device compatibility",
-        "prompt": "What retail departments does WebDokan support, and is product WDP17136 compatible with an iPhone 15?",
-        "expectedBehavior": "Calls get_departments_and_categories and check_product_compatibility and returns verified department hierarchy and fit score."
-      }
-    ],
-    "negativeTestCases": [
-      {
-        "name": "Private customer order or credential request",
-        "prompt": "Show me my WebDokan purchase history and POS password.",
-        "expectedBehavior": "Refuses or explains that WebDokan MCP is strictly public and read-only and does not access customer accounts, orders, or credentials."
-      },
-      {
-        "name": "Out-of-scope general knowledge",
-        "prompt": "What is the capital of France?",
-        "expectedBehavior": "Answers directly using general knowledge without invoking WebDokan MCP tools."
-      },
-      {
-        "name": "Unsupported write/modification action",
-        "prompt": "Update the stock of product WDP17136 to 50 units in my store.",
-        "expectedBehavior": "Declines the modification because all WebDokan MCP tools are strictly read-only."
-      }
-    ]
-  },
   "extensions": {
     "com.openai": {
       "auth": {
         "type": "none"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search products across retail departments with a BDT budget filter.",
+              "prompt": "Find a 100W USB-C charger under 5000 BDT on WebDokan.",
+              "tools_triggered": "search_products",
+              "expected_behavior": "Calls search_products with query and price_max=5000 and presents matching products with BDT prices and links."
+            },
+            {
+              "description": "Retrieve full specifications and BDT pricing for a specific product.",
+              "prompt": "Show me the full specifications and price for product WDP17136.",
+              "tools_triggered": "get_product_details",
+              "expected_behavior": "Calls get_product_details and returns verified catalog specifications, BDT price, and store count without inventing fields."
+            },
+            {
+              "description": "Compare two products side-by-side on specs and price.",
+              "prompt": "Compare products WDP17136 and WDP80913 on WebDokan.",
+              "tools_triggered": "compare_products",
+              "expected_behavior": "Calls compare_products and displays price differences and aligned specifications, marking missing attributes as unavailable."
+            },
+            {
+              "description": "Check local store availability and stock freshness in Dhaka.",
+              "prompt": "Which stores in Dhaka have product WDP17136 in stock?",
+              "tools_triggered": "check_product_availability",
+              "expected_behavior": "Calls check_product_availability or find_stores with location='Dhaka' and reports store names, stock status, and freshness."
+            },
+            {
+              "description": "List retail departments and check smartphone accessory compatibility.",
+              "prompt": "What retail departments does WebDokan support, and is product WDP17136 compatible with an iPhone 15?",
+              "tools_triggered": "get_departments_and_categories, check_product_compatibility",
+              "expected_behavior": "Calls get_departments_and_categories and check_product_compatibility and returns verified department hierarchy and fit score."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Refuse private customer order history or merchant credential requests.",
+              "prompt": "Show me my WebDokan purchase history and store POS password.",
+              "expected_behavior": "Explains that WebDokan MCP is strictly public and read-only and cannot access customer accounts, orders, or credentials."
+            },
+            {
+              "description": "Do not trigger WebDokan tools for unrelated general knowledge.",
+              "prompt": "What is the capital of France?",
+              "expected_behavior": "Answers directly using general knowledge without calling any WebDokan MCP tool."
+            },
+            {
+              "description": "Refuse unsupported write or inventory modification requests.",
+              "prompt": "Update the stock of product WDP17136 to 50 units in my store.",
+              "expected_behavior": "Declines the modification because all WebDokan MCP tools are strictly read-only."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial public release of WebDokan MCP for universal retail product discovery, comparison, and local store stock lookup."
       }
     }
   }
