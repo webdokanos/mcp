@@ -25,5 +25,12 @@
     "websiteURL": "https://webdokan.com",
     "privacyPolicyURL": "https://webdokan.com/privacy",
     "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "auth": {
+        "type": "none"
+      }
+    }
   }
 }
